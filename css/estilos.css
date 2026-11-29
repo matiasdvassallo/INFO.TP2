@@ -819,3 +819,41 @@ article:nth-child(3) .recorrido-color {
   right: 1.25rem;
   bottom: 1rem;
 }
+
+/* ==========================================================================
+   FRASE CON VIDEO DE FONDO (HOME)
+   ========================================================================== */
+
+.frase-video {
+  position: relative;
+  overflow: hidden;
+  min-height: 340px;
+  background-color: var(--texto-negro);
+  color: #FFFFFF;
+}
+
+.frase-video .video-fondo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .45;          /* oscurece el video para que el texto se lea */
+  z-index: 0;
+}
+
+.frase-video .frase-contenido {
+  position: relative;
+  z-index: 1;
+}
+
+.frase-video .btn-brutal {
+  background-color: var(--texto-negro);
+  color: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+.frase-video .btn-brutal:hover {
+  background-color: #FFFFFF;
+  color: var(--texto-negro);
+}

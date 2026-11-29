@@ -52,6 +52,31 @@ function actualizarUI() {
   });
 }
 
+// ---------- Abrir la obra indicada en la URL (cronologia.html#slug) ----------
+function abrirObraDesdeHash() {
+  const slug = decodeURIComponent(window.location.hash.slice(1));
+  if (!slug) return;
+
+  const evento = document.getElementById(slug);
+  if (!evento || !evento.classList.contains('evento')) return;
+
+  // Si un filtro la oculta, se quitan los filtros para mostrarla
+  if (evento.hidden) {
+    chips.forEach(chip => seleccionados[chip.dataset.categoria].delete(chip.dataset.valor));
+    activas.clear();
+    activas.add('destino');
+    actualizarUI();
+    aplicarFiltros();
+  }
+
+  const detalle = evento.querySelector('details');
+  if (detalle) detalle.open = true;
+
+  evento.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+abrirObraDesdeHash();
+
 // Activar o desactivar una categoría
 categorias.forEach(boton => {
   boton.addEventListener('click', () => {
@@ -81,3 +106,17 @@ chips.forEach(chip => {
 
 actualizarUI();
 aplicarFiltros();
+
+// ---------- Botón "Volver a la galería" junto a la obra de origen ----------
+const params = new URLSearchParams(window.location.search);
+if (params.get('desde') === 'galeria') {
+  const slugOrigen = decodeURIComponent(window.location.hash.slice(1));
+  const eventoOrigen = document.getElementById(slugOrigen);
+  const botonVolver = eventoOrigen?.querySelector('.volver-galeria');
+  if (botonVolver) botonVolver.hidden = false;
+}
+
+// Evita que el botón abra o cierre la ficha al hacer clic
+document.querySelectorAll('.volver-galeria').forEach(boton => {
+  boton.addEventListener('click', e => e.stopPropagation());
+});

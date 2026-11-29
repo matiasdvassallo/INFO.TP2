@@ -1,26 +1,600 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="utf-8">
-    <link rel="stylesheet" type="text/css" href="css/estilos.css">
-    <title> Página 3 </title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Después del evento | Marta Minujín</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <!-- VenoBox: lightbox para ver cada registro en grande -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/venobox/dist/venobox.min.css">
 </head>
 <body>
-    <main>
-        <nav>
-            <ul>
-                <li><a href="index.html"> Inicio </a></li>
-                <li><a href="pagina1.html"> Página 1 </a></li>
-                <li><a href="pagina2.html"> Página 2 </a></li>
-                <li><a href="pagina3.html"> Página 3 </a></li>
-                <li><a href="pagina4.html"> Página 4 </a></li>
-                <li><a href="pagina5.html"> Página 5 </a></li>
-                <li><a href="pagina6.html"> Página 6 </a></li>
-                <li><a href="contacto.html"> Contacto </a></li>
-                <li><a href="pagina3.html"> Créditos </a></li>
+
+  <header class="container-fluid px-0 bg-principal">
+    <a class="marca-enlace" href="index.html" aria-label="Volver al inicio de Marta Minujín">
+      <span class="texto-gigante text-uppercase text-center d-block m-0 py-2 py-md-3">Marta Minujín</span>
+    </a>
+  </header>
+
+  <nav class="navbar navbar-expand-lg navbar-brutal sticky-top" aria-label="Navegación principal">
+    <div class="container-fluid px-0">
+      <button class="navbar-toggler ms-auto me-3 my-2 border-2 border-dark rounded-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav w-100 d-flex justify-content-around text-center m-0">
+          <li class="nav-item"><a class="nav-link nav-brutal-item" href="index.html">Inicio</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle nav-brutal-item" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Acciones</a>
+            <ul class="dropdown-menu dropdown-brutal rounded-0 m-0">
+              <li><a class="dropdown-item" href="acciones/di-tella.html">Di Tella y el happening</a></li>
+              <li><a class="dropdown-item" href="acciones/intervenir-ciudad.html">Intervenir la ciudad</a></li>
+              <li><a class="dropdown-item" href="acciones/otros-escenarios.html">Otros escenarios</a></li>
             </ul>
-        </nav>
-    </main>
-    <script src="js/pagina3.js"></script>
-</body>    
+          </li>
+          <li class="nav-item"><a class="nav-link nav-brutal-item active" href="despues-del-evento.html" aria-current="page">Después del evento</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle nav-brutal-item" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Trayectoria</a>
+            <ul class="dropdown-menu dropdown-brutal rounded-0 m-0">
+              <li><a class="dropdown-item" href="trayectoria/cronologia.html">Cronología</a></li>
+              <li><a class="dropdown-item" href="trayectoria/recepcion.html">Reconocimiento y recepción</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link nav-brutal-item" href="contacto.html">Contacto</a></li>
+          <li class="nav-item"><a class="nav-link nav-brutal-item" href="creditos.html">Créditos</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <nav aria-label="breadcrumb" class="border-bottom-brutal px-3 px-md-5 py-3">
+    <ol class="breadcrumb m-0 text-uppercase fw-bold small">
+      <li class="breadcrumb-item"><a href="index.html" class="text-dark">Inicio</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Después del evento</li>
+    </ol>
+  </nav>
+
+  <main>
+
+    <!-- Introducción -->
+    <section class="container-fluid px-0 border-bottom-brutal" aria-labelledby="titulo-galeria">
+      <div class="p-4 p-md-5">
+        <span class="etiqueta-seccion">Registros / Obras</span>
+        <h1 id="titulo-galeria" class="titulo-pagina text-uppercase mt-3 mb-3">Después<br>del <span class="titulo-resaltado">evento.</span></h1>
+        <p class="lead intro-bajada mb-0">Fotografías, videos y recortes de prensa que quedaron de cada obra. Filtrá por obra y por categoría, abrí cada registro en grande, accedé a más detalles en la cronología y guardá los que quieras revisar.</p>
+      </div>
+    </section>
+
+    <!-- Filtros -->
+    <section class="container-fluid p-4 p-md-5 border-bottom-brutal" aria-label="Filtros de la galería">
+      <div class="galeria-filtros mb-4" role="group" aria-label="Filtrar por obra">
+        <span class="etiqueta-panel">Obra</span>
+        <button type="button" class="btn btn-brutal btn-sm filtro-galeria active" data-grupo="seccion" data-valor="todas" aria-pressed="true">Todas</button>
+        <button type="button" class="btn btn-brutal btn-sm filtro-galeria" data-grupo="seccion" data-valor="destruccion" aria-pressed="false">La Destrucción</button>
+        <button type="button" class="btn btn-brutal btn-sm filtro-galeria" data-grupo="seccion" data-valor="suceso-plastico" aria-pressed="false">Suceso Plástico</button>
+        <button type="button" class="btn btn-brutal btn-sm filtro-galeria" data-grupo="seccion" data-valor="menesunda" aria-pressed="false">La Menesunda</button>
+        <button type="button" class="btn btn-brutal btn-sm filtro-galeria" data-grupo="seccion" data-valor="galeria-blanda" aria-pressed="false">Galería Blanda</button>
+        <button type="button" class="btn btn-brutal btn-sm filtro-galeria" data-grupo="seccion" data-valor="obelisco-pan-dulce" aria-pressed="false">El Obelisco de pan dulce</button>
+        <button type="button" class="btn btn-brutal btn-sm filtro-galeria" data-grupo="seccion" data-valor="carlos-gardel" aria-pressed="false">Carlos Gardel de fuego</button>
+        <button type="button" class="btn btn-brutal btn-sm filtro-galeria" data-grupo="seccion" data-valor="partenon-libros" aria-pressed="false">El Partenón de libros</button>
+        <button type="button" class="btn btn-brutal btn-sm filtro-galeria" data-grupo="seccion" data-valor="catastrofe-percepcion" aria-pressed="false">La catástrofe de la percepción</button>
+        <button type="button" class="btn btn-brutal btn-sm filtro-galeria" data-grupo="seccion" data-valor="estatua-cerezas" aria-pressed="false">La Estatua de la libertad de cerezas</button>
+        <button type="button" class="btn btn-brutal btn-sm filtro-galeria" data-grupo="seccion" data-valor="pandemia" aria-pressed="false">Pandemia</button>
+      </div>
+      <div class="galeria-filtros mb-4" role="group" aria-label="Filtrar por categoría">
+        <span class="etiqueta-panel">Categoría</span>
+        <button type="button" class="btn btn-brutal btn-sm filtro-galeria active" data-grupo="categoria" data-valor="todas" aria-pressed="true">Todas</button>
+        <button type="button" class="btn btn-brutal btn-sm filtro-galeria" data-grupo="categoria" data-valor="foto" aria-pressed="false">Fotos</button>
+        <button type="button" class="btn btn-brutal btn-sm filtro-galeria" data-grupo="categoria" data-valor="video" aria-pressed="false">Videos</button>
+        <button type="button" class="btn btn-brutal btn-sm filtro-galeria" data-grupo="categoria" data-valor="prensa" aria-pressed="false">Prensa</button>
+      </div>
+      <div class="galeria-filtros" role="group" aria-label="Filtrar por guardados">
+        <span class="etiqueta-panel">Guardados</span>
+        <button type="button" id="ver-recorrido" class="btn btn-brutal btn-sm" aria-pressed="false">Ver mi recorrido</button>
+      </div>
+      <p id="contador" class="fw-bold text-uppercase small mt-4 mb-0" aria-live="polite"></p>
+    </section>
+
+    <!-- Galería -->
+    <section class="container-fluid px-0 border-bottom-brutal" aria-label="Registros">
+      <p id="galeria-vacia" class="p-4 p-md-5 fw-bold mb-0" hidden>No hay registros para esta combinación de filtros.</p>
+
+      <div class="galeria-wrap">
+
+        <div class="galeria-grid">
+
+          <!-- La Destrucción · Foto -->
+          <article class="galeria-item" data-id="destruccion-foto1" data-seccion="destruccion" data-categoria="foto">
+            <a class="venobox" data-gall="registros" data-title="La Destrucción, 1963" data-description="Fotografía. Fuente: Catálogo del MALBA, p. 51" href="img/galeria/destruccion1.jpg">
+              <img src="img/galeria/destruccion1.jpg" alt="Registro de La destrucción (1963), de Marta Minujín, en la muestra Juguetes rabiosos en el Moderno" loading="lazy">
+            </a>
+            <h3 class="galeria-titulo">La Destrucción</h3>
+            <div class="galeria-acciones">
+              <button type="button" class="btn btn-brutal btn-mini btn-guardar" data-id="destruccion-foto1" aria-pressed="false">Guardar</button>
+              <a class="btn btn-brutal btn-mini" href="trayectoria/cronologia.html?desde=galeria#destruccion">Cronología</a>
+            </div>
+          </article>
+
+          <!-- La Destrucción · Foto -->
+          <article class="galeria-item" data-id="destruccion-foto2" data-seccion="destruccion" data-categoria="foto">
+            <a class="venobox" data-gall="registros" data-title="La Destrucción, 1963" data-description="Fotografía. Fuente: Catálogo del MALBA, p. 52" href="img/galeria/destruccion2.jpg">
+              <img src="img/galeria/destruccion2.jpg" alt="Registro de La destrucción (1963), de Marta Minujín, en la muestra Juguetes rabiosos en el Moderno" loading="lazy">
+            </a>
+            <h3 class="galeria-titulo">La Destrucción</h3>
+            <div class="galeria-acciones">
+              <button type="button" class="btn btn-brutal btn-mini btn-guardar" data-id="destruccion-foto2" aria-pressed="false">Guardar</button>
+              <a class="btn btn-brutal btn-mini" href="trayectoria/cronologia.html?desde=galeria#destruccion">Cronología</a>
+            </div>
+          </article>
+
+          <!-- La Destrucción · Foto -->
+          <article class="galeria-item" data-id="destruccion-foto3" data-seccion="destruccion" data-categoria="foto">
+            <a class="venobox" data-gall="registros" data-title="La Destrucción, 1963" data-description="Fotografía. Fuente: Catálogo del MALBA, p. 52" href="img/galeria/destruccion3.jpg">
+              <img src="img/galeria/destruccion3.jpg" alt="Registro de La destrucción (1963), de Marta Minujín, en la muestra Juguetes rabiosos en el Moderno" loading="lazy">
+            </a>
+            <h3 class="galeria-titulo">La Destrucción</h3>
+            <div class="galeria-acciones">
+              <button type="button" class="btn btn-brutal btn-mini btn-guardar" data-id="destruccion-foto3" aria-pressed="false">Guardar</button>
+              <a class="btn btn-brutal btn-mini" href="trayectoria/cronologia.html?desde=galeria#destruccion">Cronología</a>
+            </div>
+          </article>
+
+          <!-- La Destrucción · Foto -->
+          <article class="galeria-item" data-id="destruccion-foto4" data-seccion="destruccion" data-categoria="foto">
+            <a class="venobox" data-gall="registros" data-title="La Destrucción, 1963" data-description="Fotografía. Fuente: Haverford College, Arqueologías de destrucción" href="img/galeria/destruccion4.jpg">
+              <img src="img/galeria/destruccion4.jpg" alt="Registro de La destrucción (1963), de Marta Minujín, en la muestra Juguetes rabiosos en el Moderno" loading="lazy">
+            </a>
+            <h3 class="galeria-titulo">La Destrucción</h3>
+            <div class="galeria-acciones">
+              <button type="button" class="btn btn-brutal btn-mini btn-guardar" data-id="destruccion-foto4" aria-pressed="false">Guardar</button>
+              <a class="btn btn-brutal btn-mini" href="trayectoria/cronologia.html?desde=galeria#destruccion">Cronología</a>
+            </div>
+          </article>
+
+          <!-- Suceso Plástico · Prensa -->
+          <article class="galeria-item" data-id="suceso-plastico-prensa1" data-seccion="suceso-plastico" data-categoria="prensa">
+            <a class="venobox" data-gall="registros" data-title="Suceso Plástico, 1965" data-description="Recorte de prensa. Fuente: Catálogo del MALBA, p. 64" href="img/galeria/plastico1.png">
+              <img src="img/galeria/plastico1.png" alt="Recorte de prensa de Suceso Plástico, 1965" loading="lazy">
+            </a>
+            <h3 class="galeria-titulo">Suceso Plástico</h3>
+            <div class="galeria-acciones">
+              <button type="button" class="btn btn-brutal btn-mini btn-guardar" data-id="suceso-plastico-prensa1" aria-pressed="false">Guardar</button>
+              <a class="btn btn-brutal btn-mini" href="trayectoria/cronologia.html?desde=galeria#suceso-plastico">Cronología</a>
+            </div>
+          </article>
+
+          <!-- Suceso Plástico · Prensa -->
+          <article class="galeria-item" data-id="suceso-plastico-prensa2" data-seccion="suceso-plastico" data-categoria="prensa">
+            <a class="venobox" data-gall="registros" data-title="Suceso Plástico, 1965" data-description="Recorte de prensa. Fuente: Catálogo del MALBA, p. 65" href="img/galeria/plastico2.png">
+              <img src="img/galeria/plastico2.png" alt="Recorte de prensa de Suceso Plástico, 1965" loading="lazy">
+            </a>
+            <h3 class="galeria-titulo">Suceso Plástico</h3>
+            <div class="galeria-acciones">
+              <button type="button" class="btn btn-brutal btn-mini btn-guardar" data-id="suceso-plastico-prensa2" aria-pressed="false">Guardar</button>
+              <a class="btn btn-brutal btn-mini" href="trayectoria/cronologia.html?desde=galeria#suceso-plastico">Cronología</a>
+            </div>
+          </article>
+
+          <!-- Suceso Plástico · Prensa -->
+          <article class="galeria-item" data-id="suceso-plastico-prensa3" data-seccion="suceso-plastico" data-categoria="prensa">
+            <a class="venobox" data-gall="registros" data-title="Suceso Plástico, 1965" data-description="Recorte de prensa. Fuente: Catálogo del MALBA, p. 65" href="img/galeria/plastico3.png">
+              <img src="img/galeria/plastico3.png" alt="Recorte de prensa de Suceso Plástico, 1965" loading="lazy">
+            </a>
+            <h3 class="galeria-titulo">Suceso Plástico</h3>
+            <div class="galeria-acciones">
+              <button type="button" class="btn btn-brutal btn-mini btn-guardar" data-id="suceso-plastico-prensa3" aria-pressed="false">Guardar</button>
+              <a class="btn btn-brutal btn-mini" href="trayectoria/cronologia.html?desde=galeria#suceso-plastico">Cronología</a>
+            </div>
+          </article>
+
+          <!-- Suceso Plástico · Foto -->
+          <article class="galeria-item" data-id="suceso-plastico-foto1" data-seccion="suceso-plastico" data-categoria="foto">
+            <a class="venobox" data-gall="registros" data-title="Suceso Plástico, 1965" data-description="Foto. Fuente: Catálogo del MALBA, p. 65" href="img/galeria/plastico4.png">
+              <img src="img/galeria/plastico4.png" alt="Foto de Suceso Plástico, 1965" loading="lazy">
+            </a>
+            <h3 class="galeria-titulo">Suceso Plástico</h3>
+            <div class="galeria-acciones">
+              <button type="button" class="btn btn-brutal btn-mini btn-guardar" data-id="suceso-plastico-foto1" aria-pressed="false">Guardar</button>
+              <a class="btn btn-brutal btn-mini" href="trayectoria/cronologia.html?desde=galeria#suceso-plastico">Cronología</a>
+            </div>
+          </article>
+
+          <!-- La Menesunda · Foto -->
+          <article class="galeria-item" data-id="menesunda-foto1" data-seccion="menesunda" data-categoria="foto">
+            <a class="venobox" data-gall="registros" data-title="La Menesunda, 1965" data-description="Fotografía. Fuente: La Nación" href="img/galeria/menesunda1.jpg">
+              <img src="img/galeria/menesunda1.jpg" alt="Marta Minujín en La Menesunda en 1965" loading="lazy">
+            </a>
+            <h3 class="galeria-titulo">La Menesunda</h3>
+            <div class="galeria-acciones">
+              <button type="button" class="btn btn-brutal btn-mini btn-guardar" data-id="menesunda-foto1" aria-pressed="false">Guardar</button>
+              <a class="btn btn-brutal btn-mini" href="trayectoria/cronologia.html?desde=galeria#menesunda">Cronología</a>
+            </div>
+          </article>
+
+          <!-- La Menesunda · Foto -->
+          <article class="galeria-item" data-id="menesunda-foto2" data-seccion="menesunda" data-categoria="foto">
+            <a class="venobox" data-gall="registros" data-title="La Menesunda, 1965" data-description="Fotografía. Fuente: Catálogo del MALBA, p. 66" href="img/galeria/menesunda2.jpg">
+              <img src="img/galeria/menesunda2.jpg" alt="La Menesunda en 1965" loading="lazy">
+            </a>
+            <h3 class="galeria-titulo">La Menesunda</h3>
+            <div class="galeria-acciones">
+              <button type="button" class="btn btn-brutal btn-mini btn-guardar" data-id="menesunda-foto2" aria-pressed="false">Guardar</button>
+              <a class="btn btn-brutal btn-mini" href="trayectoria/cronologia.html?desde=galeria#menesunda">Cronología</a>
+            </div>
+          </article>
+
+          <!-- La Menesunda · Foto -->
+          <article class="galeria-item" data-id="menesunda-foto3" data-seccion="menesunda" data-categoria="foto">
+            <a class="venobox" data-gall="registros" data-title="La Menesunda, 1965" data-description="Fotografía. Fuente: Catálogo del MALBA, p. 67" href="img/galeria/menesunda3.jpg">
+              <img src="img/galeria/menesunda3.jpg" alt="La Menesunda en 1965" loading="lazy">
+            </a>
+            <h3 class="galeria-titulo">La Menesunda</h3>
+            <div class="galeria-acciones">
+              <button type="button" class="btn btn-brutal btn-mini btn-guardar" data-id="menesunda-foto3" aria-pressed="false">Guardar</button>
+              <a class="btn btn-brutal btn-mini" href="trayectoria/cronologia.html?desde=galeria#menesunda">Cronología</a>
+            </div>
+          </article>
+
+          <!-- La Menesunda · Prensa -->
+          <article class="galeria-item" data-id="menesunda-prensa1" data-seccion="menesunda" data-categoria="prensa">
+            <a class="venobox" data-gall="registros" data-title="La Menesunda, 1965" data-description="Recorte de Prensa. Fuente: Perfil" href="img/galeria/menesunda4.webp">
+              <img src="img/galeria/menesunda4.webp" alt="Recorte de prensa de La Menesunda en 1965" loading="lazy">
+            </a>
+            <h3 class="galeria-titulo">La Menesunda</h3>
+            <div class="galeria-acciones">
+              <button type="button" class="btn btn-brutal btn-mini btn-guardar" data-id="menesunda-prensa1" aria-pressed="false">Guardar</button>
+              <a class="btn btn-brutal btn-mini" href="trayectoria/cronologia.html?desde=galeria#menesunda">Cronología</a>
+            </div>
+          </article>
+
+          <!-- Galería Blanda · Foto -->
+          <article class="galeria-item" data-id="galeria-blanda-foto1" data-seccion="galeria-blanda" data-categoria="foto">
+            <a class="venobox" data-gall="registros" data-title="Galería Blanda, 1973" data-description="Fotografía. Fuente: Catálogo del MALBA, p. 93" href="img/galeria/blanda1.png">
+              <img src="img/galeria/blanda1.png" alt="Registro fotográfico de la ambientación Galería Blanda, 1973" loading="lazy">
+            </a>
+            <h3 class="galeria-titulo">Galería Blanda</h3>
+            <div class="galeria-acciones">
+              <button type="button" class="btn btn-brutal btn-mini btn-guardar" data-id="galeria-blanda-foto1" aria-pressed="false">Guardar</button>
+              <a class="btn btn-brutal btn-mini" href="trayectoria/cronologia.html?desde=galeria#galeria-blanda">Cronología</a>
+            </div>
+          </article>
+
+          <!-- Galería Blanda · Foto -->
+          <article class="galeria-item" data-id="galeria-blanda-foto2" data-seccion="galeria-blanda" data-categoria="foto">
+            <a class="venobox" data-gall="registros" data-title="Galería Blanda, 1973" data-description="Fotografía. Fuente: Catálogo del MALBA, p. 93" href="img/galeria/blanda3.png">
+              <img src="img/galeria/blanda3.png" alt="Fotografía del poster del programa de Galería Blanda, 1973" loading="lazy">
+            </a>
+            <h3 class="galeria-titulo">Galería Blanda</h3>
+            <div class="galeria-acciones">
+              <button type="button" class="btn btn-brutal btn-mini btn-guardar" data-id="galeria-blanda-foto2" aria-pressed="false">Guardar</button>
+              <a class="btn btn-brutal btn-mini" href="trayectoria/cronologia.html?desde=galeria#galeria-blanda">Cronología</a>
+            </div>
+          </article>
+
+          <!-- Galería Blanda · Foto -->
+          <article class="galeria-item" data-id="galeria-blanda-foto3" data-seccion="galeria-blanda" data-categoria="foto">
+            <a class="venobox" data-gall="registros" data-title="Galería Blanda, 1973" data-description="Fotografía. Fuente: Catálogo del MALBA, p. 92" href="img/galeria/blanda2.jpg">
+              <img src="img/galeria/blanda2.jpg" alt="Registro fotográfico de la ambientación Galería Blanda, 1973" loading="lazy">
+            </a>
+            <h3 class="galeria-titulo">Galería Blanda</h3>
+            <div class="galeria-acciones">
+              <button type="button" class="btn btn-brutal btn-mini btn-guardar" data-id="galeria-blanda-foto3" aria-pressed="false">Guardar</button>
+              <a class="btn btn-brutal btn-mini" href="trayectoria/cronologia.html?desde=galeria#galeria-blanda">Cronología</a>
+            </div>
+          </article>
+
+          <!-- Galería Blanda · Foto -->
+          <article class="galeria-item" data-id="galeria-blanda-foto4" data-seccion="galeria-blanda" data-categoria="foto">
+            <a class="venobox" data-gall="registros" data-title="Galería Blanda, 1973" data-description="Fotografía. Fuente: Catálogo del MALBA, p. 93" href="img/galeria/blanda4.png">
+              <img src="img/galeria/blanda4.png" alt="Registro fotográfico de la ambientación Galería Blanda, 1973" loading="lazy">
+            </a>
+            <h3 class="galeria-titulo">Galería Blanda</h3>
+            <div class="galeria-acciones">
+              <button type="button" class="btn btn-brutal btn-mini btn-guardar" data-id="galeria-blanda-foto4" aria-pressed="false">Guardar</button>
+              <a class="btn btn-brutal btn-mini" href="trayectoria/cronologia.html?desde=galeria#galeria-blanda">Cronología</a>
+            </div>
+          </article>
+
+          <!-- El Obelisco de pan dulce · Foto -->
+          <article class="galeria-item" data-id="obelisco-foto1" data-seccion="obelisco-pan-dulce" data-categoria="foto">
+            <a class="venobox" data-gall="registros" data-title="El Obelisco de pan dulce, 1979" data-description="Fotografía. Fuente: Catálogo del MALBA, p. 112" href="img/galeria/obelisco1.png">
+              <img src="img/galeria/obelisco1.png" alt="Registro fotográfico de un dibujo del Obelisco de pan dulce, 1979" loading="lazy">
+            </a>
+            <h3 class="galeria-titulo">El Obelisco de pan dulce</h3>
+            <div class="galeria-acciones">
+              <button type="button" class="btn btn-brutal btn-mini btn-guardar" data-id="obelisco-foto1" aria-pressed="false">Guardar</button>
+              <a class="btn btn-brutal btn-mini" href="trayectoria/cronologia.html?desde=galeria#obelisco-pan-dulce">Cronología</a>
+            </div>
+          </article>
+
+          <!-- El Obelisco de pan dulce · Foto -->
+          <article class="galeria-item" data-id="obelisco-foto2" data-seccion="obelisco-pan-dulce" data-categoria="foto">
+            <a class="venobox" data-gall="registros" data-title="El Obelisco de pan dulce, 1979" data-description="Fotografía. Fuente: Catálogo del MALBA, p. 112" href="img/galeria/obelisco2.png">
+              <img src="img/galeria/obelisco2.png" alt="Registro fotográfico de un dibujo del Obelisco de pan dulce, 1979" loading="lazy">
+            </a>
+            <h3 class="galeria-titulo">El Obelisco de pan dulce</h3>
+            <div class="galeria-acciones">
+              <button type="button" class="btn btn-brutal btn-mini btn-guardar" data-id="obelisco-foto2" aria-pressed="false">Guardar</button>
+              <a class="btn btn-brutal btn-mini" href="trayectoria/cronologia.html?desde=galeria#obelisco-pan-dulce">Cronología</a>
+            </div>
+          </article>
+
+          <!-- El Obelisco de pan dulce · Foto -->
+          <article class="galeria-item" data-id="obelisco-foto3" data-seccion="obelisco-pan-dulce" data-categoria="foto">
+            <a class="venobox" data-gall="registros" data-title="El Obelisco de pan dulce, 1979" data-description="Fotografía. Fuente: Catálogo del MALBA, p. 112" href="img/galeria/obelisco3.png">
+              <img src="img/galeria/obelisco3.png" alt="Registro fotográfico del Obelisco de pan dulce, 1979" loading="lazy">
+            </a>
+            <h3 class="galeria-titulo">El Obelisco de pan dulce</h3>
+            <div class="galeria-acciones">
+              <button type="button" class="btn btn-brutal btn-mini btn-guardar" data-id="obelisco-foto3" aria-pressed="false">Guardar</button>
+              <a class="btn btn-brutal btn-mini" href="trayectoria/cronologia.html?desde=galeria#obelisco-pan-dulce">Cronología</a>
+            </div>
+          </article>
+
+          <!-- El Obelisco de pan dulce · Foto -->
+          <article class="galeria-item" data-id="obelisco-foto4" data-seccion="obelisco-pan-dulce" data-categoria="foto">
+            <a class="venobox" data-gall="registros" data-title="El Obelisco de pan dulce, 1979" data-description="Fotografía. Fuente: Catálogo del MALBA, p. 112" href="img/galeria/obelisco4.png">
+              <img src="img/galeria/obelisco4.png" alt="Registro fotográfico del Obelisco de pan dulce acostado, 1979" loading="lazy">
+            </a>
+            <h3 class="galeria-titulo">El Obelisco de pan dulce</h3>
+            <div class="galeria-acciones">
+              <button type="button" class="btn btn-brutal btn-mini btn-guardar" data-id="obelisco-foto4" aria-pressed="false">Guardar</button>
+              <a class="btn btn-brutal btn-mini" href="trayectoria/cronologia.html?desde=galeria#obelisco-pan-dulce">Cronología</a>
+            </div>
+          </article>
+
+          <!-- Carlos Gardel de fuego · Foto -->
+          <article class="galeria-item" data-id="gardel-foto1" data-seccion="carlos-gardel" data-categoria="foto">
+            <a class="venobox" data-gall="registros" data-title="Carlos Gardel de fuego, 1981" data-description="Fotografía. Fuente: Catálogo del MALBA, p. 116" href="img/galeria/gardel1.png">
+              <img src="img/galeria/gardel1.png" alt="Registro fotográfico de un dibujo de la estructura de Carlos Gardel en la Bienal de Medellín, 1981" loading="lazy">
+            </a>
+            <h3 class="galeria-titulo">Carlos Gardel de fuego</h3>
+            <div class="galeria-acciones">
+              <button type="button" class="btn btn-brutal btn-mini btn-guardar" data-id="gardel-foto1" aria-pressed="false">Guardar</button>
+              <a class="btn btn-brutal btn-mini" href="trayectoria/cronologia.html?desde=galeria#carlos-gardel">Cronología</a>
+            </div>
+          </article>
+
+          <!-- Carlos Gardel de fuego · Foto -->
+          <article class="galeria-item" data-id="gardel-foto2" data-seccion="carlos-gardel" data-categoria="foto">
+            <a class="venobox" data-gall="registros" data-title="Carlos Gardel de fuego, 1981" data-description="Fotografía. Fuente: Catálogo del MALBA, p. 116" href="img/galeria/gardel2.png">
+              <img src="img/galeria/gardel2.png" alt="Registro fotográfico de la estructura de Carlos Gardel recostado en la Bienal de Medellín, 1981" loading="lazy">
+            </a>
+            <h3 class="galeria-titulo">Carlos Gardel de fuego</h3>
+            <div class="galeria-acciones">
+              <button type="button" class="btn btn-brutal btn-mini btn-guardar" data-id="gardel-foto2" aria-pressed="false">Guardar</button>
+              <a class="btn btn-brutal btn-mini" href="trayectoria/cronologia.html?desde=galeria#carlos-gardel">Cronología</a>
+            </div>
+          </article>
+
+          <!-- Carlos Gardel de fuego · Foto -->
+          <article class="galeria-item" data-id="gardel-foto3" data-seccion="carlos-gardel" data-categoria="foto">
+            <a class="venobox" data-gall="registros" data-title="Carlos Gardel de fuego, 1981" data-description="Fotografía. Fuente: Catálogo del MALBA, p. 117" href="img/galeria/gardel3.png">
+              <img src="img/galeria/gardel3.png" alt="Registro fotográfico de la estructura de Carlos Gardel siendo elevado en la Bienal de Medellín, 1981" loading="lazy">
+            </a>
+            <h3 class="galeria-titulo">Carlos Gardel de fuego</h3>
+            <div class="galeria-acciones">
+              <button type="button" class="btn btn-brutal btn-mini btn-guardar" data-id="gardel-foto3" aria-pressed="false">Guardar</button>
+              <a class="btn btn-brutal btn-mini" href="trayectoria/cronologia.html?desde=galeria#carlos-gardel">Cronología</a>
+            </div>
+          </article>
+
+          <!-- Carlos Gardel de fuego · Foto -->
+          <article class="galeria-item" data-id="gardel-foto4" data-seccion="carlos-gardel" data-categoria="foto">
+            <a class="venobox" data-gall="registros" data-title="Carlos Gardel de fuego, 1981" data-description="Fotografía. Fuente: Catálogo del MALBA, p. 117" href="img/galeria/gardel4.png">
+              <img src="img/galeria/gardel4.png" alt="Registro fotográfico de la estructura de Carlos Gardel prendido fuego en la Bienal de Medellín, 1981" loading="lazy">
+            </a>
+            <h3 class="galeria-titulo">Carlos Gardel de fuego</h3>
+            <div class="galeria-acciones">
+              <button type="button" class="btn btn-brutal btn-mini btn-guardar" data-id="gardel-foto4" aria-pressed="false">Guardar</button>
+              <a class="btn btn-brutal btn-mini" href="trayectoria/cronologia.html?desde=galeria#carlos-gardel">Cronología</a>
+            </div>
+          </article>
+
+          <!-- El Partenón de libros · Foto -->
+          <article class="galeria-item" data-id="partenon-foto1" data-seccion="partenon-libros" data-categoria="foto">
+            <a class="venobox" data-gall="registros" data-title="El Partenón de libros, 1983" data-description="Fotografía. Fuente: Catálogo del MALBA, p. 120" href="img/galeria/partenon1.png">
+              <img src="img/galeria/partenon1.png" alt="Registro fotográfico de un dibujo del Partenón de libros, 1983" loading="lazy">
+            </a>
+            <h3 class="galeria-titulo">El Partenón de libros</h3>
+            <div class="galeria-acciones">
+              <button type="button" class="btn btn-brutal btn-mini btn-guardar" data-id="partenon-foto1" aria-pressed="false">Guardar</button>
+              <a class="btn btn-brutal btn-mini" href="trayectoria/cronologia.html?desde=galeria#partenon-libros">Cronología</a>
+            </div>
+          </article>
+
+          <!-- El Partenón de libros · Foto -->
+          <article class="galeria-item" data-id="partenon-foto2" data-seccion="partenon-libros" data-categoria="foto">
+            <a class="venobox" data-gall="registros" data-title="El Partenón de libros, 1983" data-description="Fotografía. Fuente: Catálogo del MALBA, p. 121" href="img/galeria/partenon2.png">
+              <img src="img/galeria/partenon2.png" alt="Registro fotográfico de El Partenón de libros siendo construído, 1983" loading="lazy">
+            </a>
+            <h3 class="galeria-titulo">El Partenón de libros</h3>
+            <div class="galeria-acciones">
+              <button type="button" class="btn btn-brutal btn-mini btn-guardar" data-id="partenon-foto2" aria-pressed="false">Guardar</button>
+              <a class="btn btn-brutal btn-mini" href="trayectoria/cronologia.html?desde=galeria#partenon-libros">Cronología</a>
+            </div>
+          </article>
+
+          <!-- El Partenón de libros · Foto -->
+          <article class="galeria-item" data-id="partenon-foto3" data-seccion="partenon-libros" data-categoria="foto">
+            <a class="venobox" data-gall="registros" data-title="El Partenón de libros, 1983" data-description="Fotografía. Fuente: Catálogo del MALBA, p. 122" href="img/galeria/partenon3.png">
+              <img src="img/galeria/partenon3.png" alt="Registro fotográfico de El Partenón de libros, 1983" loading="lazy">
+            </a>
+            <h3 class="galeria-titulo">El Partenón de libros</h3>
+            <div class="galeria-acciones">
+              <button type="button" class="btn btn-brutal btn-mini btn-guardar" data-id="partenon-foto3" aria-pressed="false">Guardar</button>
+              <a class="btn btn-brutal btn-mini" href="trayectoria/cronologia.html?desde=galeria#partenon-libros">Cronología</a>
+            </div>
+          </article>
+
+          <!-- El Partenón de libros · Prensa -->
+          <article class="galeria-item" data-id="partenon-prensa1" data-seccion="partenon-libros" data-categoria="prensa">
+            <a class="venobox" data-gall="registros" data-title="El Partenón de libros, 1983" data-description="Fotografía. Fuente: Catálogo del MALBA, p. 122" href="img/galeria/partenon4.png">
+              <img src="img/galeria/partenon4.png" alt="Recorte de prensa de El Partenón de libros, 1983" loading="lazy">
+            </a>
+            <h3 class="galeria-titulo">El Partenón de libros</h3>
+            <div class="galeria-acciones">
+              <button type="button" class="btn btn-brutal btn-mini btn-guardar" data-id="partenon-prensa1" aria-pressed="false">Guardar</button>
+              <a class="btn btn-brutal btn-mini" href="trayectoria/cronologia.html?desde=galeria#partenon-libros">Cronología</a>
+            </div>
+          </article>
+
+          <!-- La catástrofe de la percepción · Foto -->
+          <article class="galeria-item" data-id="catastrofe-foto" data-seccion="catastrofe-percepcion" data-categoria="foto">
+            <a class="venobox" data-gall="registros" data-title="La catástrofe de la percepción, 1983" data-description="Fotografía. Fuente: Museo Nacional de Bellas Artes, ficha 9822" href="img/galeria/catastrofe.jpg">
+              <img src="img/galeria/catastrofe.jpg" alt="Registro fotográfico de La catástrofe de la percepción, 1983" loading="lazy">
+            </a>
+            <h3 class="galeria-titulo">La catástrofe de la percepción</h3>
+            <div class="galeria-acciones">
+              <button type="button" class="btn btn-brutal btn-mini btn-guardar" data-id="catastrofe-foto" aria-pressed="false">Guardar</button>
+              <a class="btn btn-brutal btn-mini" href="trayectoria/cronologia.html?desde=galeria#catastrofe-percepcion">Cronología</a>
+            </div>
+          </article>
+
+          <!-- La Estatua de la libertad de cerezas · Foto -->
+          <article class="galeria-item" data-id="estatua-cerezas-foto1" data-seccion="estatua-cerezas" data-categoria="foto">
+            <a class="venobox" data-gall="registros" data-title="La Estatua de la libertad de cerezas" data-description="Fotografía. Fuente: Catálogo del Bellas Artes, p. 24" href="img/galeria/cerezas1.jpg">
+              <img src="img/galeria/cerezas1.jpg" alt="Registro fotográfico de La Estatua de la libertad de cerezas" loading="lazy">
+            </a>
+            <h3 class="galeria-titulo">La Estatua de la libertad de cerezas</h3>
+            <div class="galeria-acciones">
+              <button type="button" class="btn btn-brutal btn-mini btn-guardar" data-id="estatua-cerezas-foto1" aria-pressed="false">Guardar</button>
+              <a class="btn btn-brutal btn-mini" href="trayectoria/cronologia.html?desde=galeria#estatua-cerezas">Cronología</a>
+            </div>
+          </article>
+
+          <!-- La Estatua de la libertad de cerezas · Foto -->
+          <article class="galeria-item" data-id="estatua-cerezas-foto2" data-seccion="estatua-cerezas" data-categoria="foto">
+            <a class="venobox" data-gall="registros" data-title="La Estatua de la libertad de cerezas" data-description="Fotografía. Fuente: Catálogo del Bellas Artes, p. 74" href="img/galeria/cerezas2.png">
+              <img src="img/galeria/cerezas2.png" alt="Registro fotográfico del armado de La Estatua de la libertad de cerezas" loading="lazy">
+            </a>
+            <h3 class="galeria-titulo">La Estatua de la libertad de cerezas</h3>
+            <div class="galeria-acciones">
+              <button type="button" class="btn btn-brutal btn-mini btn-guardar" data-id="estatua-cerezas-foto2" aria-pressed="false">Guardar</button>
+              <a class="btn btn-brutal btn-mini" href="trayectoria/cronologia.html?desde=galeria#estatua-cerezas">Cronología</a>
+            </div>
+          </article>
+
+          <!-- La Estatua de la libertad de cerezas · Foto -->
+          <article class="galeria-item" data-id="estatua-cerezas-foto3" data-seccion="estatua-cerezas" data-categoria="foto">
+            <a class="venobox" data-gall="registros" data-title="La Estatua de la libertad de cerezas" data-description="Fotografía. Fuente: Catálogo del Bellas Artes, p. 76" href="img/galeria/cerezas3.jpg">
+              <img src="img/galeria/cerezas3.jpg" alt="Registro fotográfico de las cerezas de La Estatua de la libertad de cerezas" loading="lazy">
+            </a>
+            <h3 class="galeria-titulo">La Estatua de la libertad de cerezas</h3>
+            <div class="galeria-acciones">
+              <button type="button" class="btn btn-brutal btn-mini btn-guardar" data-id="estatua-cerezas-foto3" aria-pressed="false">Guardar</button>
+              <a class="btn btn-brutal btn-mini" href="trayectoria/cronologia.html?desde=galeria#estatua-cerezas">Cronología</a>
+            </div>
+          </article>
+
+          <!-- La Estatua de la libertad de cerezas · Foto -->
+          <article class="galeria-item" data-id="estatua-cerezas-foto4" data-seccion="estatua-cerezas" data-categoria="foto">
+            <a class="venobox" data-gall="registros" data-title="La Estatua de la libertad de cerezas" data-description="Fotografía. Fuente: Catálogo del Bellas Artes, p. 78" href="img/galeria/cerezas4.jpg">
+              <img src="img/galeria/cerezas4.jpg" alt="Registro fotográfico del público viendo La Estatua de la libertad de cerezas" loading="lazy">
+            </a>
+            <h3 class="galeria-titulo">La Estatua de la libertad de cerezas</h3>
+            <div class="galeria-acciones">
+              <button type="button" class="btn btn-brutal btn-mini btn-guardar" data-id="estatua-cerezas-foto4" aria-pressed="false">Guardar</button>
+              <a class="btn btn-brutal btn-mini" href="trayectoria/cronologia.html?desde=galeria#estatua-cerezas">Cronología</a>
+            </div>
+          </article>
+
+          <!-- Pandemia · Foto -->
+          <article class="galeria-item" data-id="pandemia-foto1" data-seccion="pandemia" data-categoria="foto">
+            <a class="venobox" data-gall="registros" data-title="Pandemia, 2021" data-description="Fotografía de la obra. Fuente: Museo Nacional de Bellas Artes" href="img/galeria/pandemia1.png">
+              <img src="img/galeria/pandemia1.png" alt="Obra Pandemia de Marta Minujín, tramas de tiras pintadas sobre bastidor" loading="lazy">
+            </a>
+            <h3 class="galeria-titulo">Pandemia</h3>
+            <div class="galeria-acciones">
+              <button type="button" class="btn btn-brutal btn-mini btn-guardar" data-id="pandemia-foto1" aria-pressed="false">Guardar</button>
+              <a class="btn btn-brutal btn-mini" href="trayectoria/cronologia.html?desde=galeria#pandemia">Cronología</a>
+            </div>
+          </article>
+
+          <!-- Pandemia · Video -->
+          <article class="galeria-item" data-id="pandemia-video1" data-seccion="pandemia" data-categoria="video">
+            <a class="venobox" data-gall="registros" data-vbtype="iframe" data-autoplay="true"
+              data-title="Video documental Pandemia, 2021" data-description="Video documental. Fuente: Museo Nacional de Bellas Artes"
+              href="https://www.youtube.com/embed/EG1yXBmbGug?si=VxQ5SEpUycuu3NwJ">
+              <img src="img/galeria/pandemia2.png" alt="Fotograma del documental de Pandemia" loading="lazy">
+            </a>
+            <h3 class="galeria-titulo">Pandemia</h3>
+            <div class="galeria-acciones">
+              <button type="button" class="btn btn-brutal btn-mini btn-guardar" data-id="pandemia-video1" aria-pressed="false">Guardar</button>
+              <a class="btn btn-brutal btn-mini" href="trayectoria/cronologia.html?desde=galeria#pandemia">Cronología</a>
+            </div>
+          </article>
+
+          <!-- Para agregar un registro, copien una tarjeta y cambien: data-id (único), data-seccion (slug de la obra), data-categoria (foto, video o prensa), href, src, alt, data-title, data-description, el texto del h3 y el hash de la Cronología (#slug). -->
+
+        </div>
+
+        <button type="button" id="pagina-anterior" class="galeria-flecha galeria-flecha-izq" aria-label="Página anterior">←</button>
+        <button type="button" id="pagina-siguiente" class="galeria-flecha galeria-flecha-der" aria-label="Página siguiente">→</button>
+        <p id="pagina-info" class="galeria-pagina-info fw-bold text-uppercase small mb-0" aria-live="polite"></p>
+
+      </div>
+    </section>
+
+    <!-- Cierre -->
+    <section class="container-fluid px-0 border-bottom-brutal cierre-seccion">
+      <div class="row g-0">
+        <div class="col-lg-8 p-4 p-md-5 border-end-lg-brutal">
+          <p class="lead mb-0">Revisen la cronología para encontrar más detalles sobre las obras.</p>
+        </div>
+        <div class="col-lg-4 p-4 p-md-5 d-flex align-items-center justify-content-center">
+          <a class="btn btn-brutal w-100" href="trayectoria/cronologia.html">Ir a la cronología →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fuentes -->
+    <section class="container-fluid p-4 p-md-5 fuentes-seccion" aria-labelledby="fuentes-galeria">
+      <h2 id="fuentes-galeria" class="h5 text-uppercase fw-bold">Fuentes de esta página</h2>
+      <ul class="mb-0">
+        <li>Catálogo del MALBA, <em>Marta Minujín. Obras 1959–1989</em>. <a href="https://malba.org.ar/catalogo-marta-minujin-obras-1959-1989/" target="_blank" rel="noopener noreferrer">malba.org.ar</a></li>
+        <li>Catálogo del Museo Nacional de Bellas Artes (archive.org). <a href="https://archive.org/details/mnba-catalogo-completo/mode/2up" target="_blank" rel="noopener noreferrer">archive.org</a></li>
+        <li>Museo Nacional de Bellas Artes, ficha de la obra 9822. <a href="https://www.bellasartes.gob.ar/coleccion/obra/9822/" target="_blank" rel="noopener noreferrer">bellasartes.gob.ar/coleccion/obra/9822</a></li>
+        <li>Museo Nacional de Bellas Artes, exhibición <em>Pandemia</em>. <a href="https://www.bellasartes.gob.ar/exhibiciones/pandemia/" target="_blank" rel="noopener noreferrer">bellasartes.gob.ar/exhibiciones/pandemia</a></li>
+        <li>Haverford College, <em>Arqueologías de destrucción</em>. <a href="https://exhibits.haverford.edu/arqueologias/marta-minujin-es/" target="_blank" rel="noopener noreferrer">exhibits.haverford.edu/arqueologias/marta-minujin-es</a></li>
+        <li>La Nación, nota sobre <em>La Menesunda</em>. <a href="https://www.utdt.edu/ver_nota_prensa.php?id_nota_prensa=16401&id_item_menu=6" target="_blank" rel="noopener noreferrer">lanacion.com.ar</a></li>
+        <li>Perfil, recorte de prensa sobre <em>La Menesunda</em>. <a href="https://www.perfil.com/noticias/periodismopuro/marta-minujin-los-mitos-universales-tambien-enderezan-la-cabeza-de-la-gente-por-jorge-fontevecchia.phtml" target="_blank" rel="noopener noreferrer">perfil.com/noticias/periodismopuro</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="container-fluid bg-footer text-white py-5 px-4 px-md-5">
+    <div class="row gy-4">
+      <div class="col-md-6">
+        <h4 class="fw-bold text-uppercase mb-2">Marta Minujín</h4>
+        <p class="text-white-50 mb-1">Sitio web desarrollado para Trabajo Práctico 2 — Informática General 2026.</p>
+        <small class="text-white-50">Cátedra Drelichman / Paleo / Nadel / Morales — UNA Artes Multimediales.</small>
+      </div>
+      <div class="col-md-3">
+        <h6 class="text-uppercase fw-bold mb-3">Secciones</h6>
+        <ul class="list-unstyled mb-0">
+          <li class="mb-1"><a class="footer-link" href="acciones/index.html">Acciones</a></li>
+          <li class="mb-1"><a class="footer-link" href="despues-del-evento.html">Después del evento</a></li>
+          <li class="mb-1"><a class="footer-link" href="trayectoria/index.html">Trayectoria</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3">
+        <h6 class="text-uppercase fw-bold mb-3">Institucional</h6>
+        <ul class="list-unstyled mb-0">
+          <li class="mb-1"><a class="footer-link" href="contacto.html">Contacto</a></li>
+          <li class="mb-1"><a class="footer-link" href="creditos.html">Créditos del equipo</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/venobox/dist/venobox.min.js"></script>
+  <script src="js/despues-del-evento.js"></script>
+</body>
 </html>

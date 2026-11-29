@@ -857,3 +857,15 @@ article:nth-child(3) .recorrido-color {
   background-color: #FFFFFF;
   color: var(--texto-negro);
 }
+
+/* ==========================================================================
+   FONDO CON RETRATO EN TRAYECTORIA
+   ========================================================================== */
+.perfil-fondo {
+  background-image: 
+    linear-gradient(to right, rgba(250, 246, 240, 0.88) 0%, rgba(250, 246, 240, 0.55) 55%, rgba(250, 246, 240, 0.25) 100%),
+    url("../img/trayectoria/martaperfil.webp");
+  background-size: cover;
+  background-position: center;
+  min-height: 380px;
+}

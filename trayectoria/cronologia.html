@@ -100,7 +100,7 @@
 
     <!-- Paneles de opciones: se muestran según la categoría activa -->
     <section class="container-fluid p-4 p-md-5 border-bottom-brutal" aria-label="Opciones de filtro">
-      <div id="panel-tipo" class="filtros-panel" hidden>
+      <div id="panel-tipo" class="filtros-panel">
         <span class="etiqueta-panel">Tipo</span>
         <button type="button" class="btn btn-brutal filtro-chip" data-categoria="tipo" data-valor="accion" aria-pressed="false">Acción</button>
         <button type="button" class="btn btn-brutal filtro-chip" data-categoria="tipo" data-valor="objeto" aria-pressed="false">Objeto</button>
@@ -115,12 +115,13 @@
         <button type="button" class="btn btn-brutal filtro-chip" data-categoria="destino" data-valor="reconstruida" aria-pressed="false">Reconstruida</button>
       </div>
 
-      <div id="panel-registro" class="filtros-panel" hidden>
+      <div id="panel-registro" class="filtros-panel">
         <span class="etiqueta-panel">Registro</span>
         <button type="button" class="btn btn-brutal filtro-chip" data-categoria="registro" data-valor="fotos" aria-pressed="false">Fotografías</button>
         <button type="button" class="btn btn-brutal filtro-chip" data-categoria="registro" data-valor="video" aria-pressed="false">Video</button>
         <button type="button" class="btn btn-brutal filtro-chip" data-categoria="registro" data-valor="documentos" aria-pressed="false">Documentos</button>
         <button type="button" class="btn btn-brutal filtro-chip" data-categoria="registro" data-valor="prensa" aria-pressed="false">Notas de prensa</button>
+        <button type="button" class="btn btn-brutal filtro-chip" data-categoria="registro" data-valor="obra" aria-pressed="false">Obra</button>
       </div>
 
     </section>
@@ -140,7 +141,7 @@
               <span class="etiqueta-destino" data-categoria="destino" data-valor="destruida">Destruida</span>
               <span class="etiqueta-registro" data-categoria="registro" data-valor="fotos">Fotografías</span>
               <span class="etiqueta-registro" data-categoria="registro" data-valor="documentos">Documentos</span>
-              <a class="btn btn-brutal btn-mini volver-galeria" href="../despues-del-evento.html" hidden>Volver a la galería</a>
+              <a class="btn btn-brutal btn-mini volver-galeria" href="../despues-del-evento.html">Volver a la galería</a>
             </summary>
             <dl class="evento-ficha">
               <dt>Tipo</dt>
@@ -168,7 +169,7 @@
               <span class="etiqueta-registro" data-categoria="registro" data-valor="video">Video</span>
               <span class="etiqueta-registro" data-categoria="registro" data-valor="fotos">Fotografías</span>
               <span class="etiqueta-registro" data-categoria="registro" data-valor="documentos">Documentos</span>
-              <a class="btn btn-brutal btn-mini volver-galeria" href="../despues-del-evento.html" hidden>Volver a la galería</a>
+              <a class="btn btn-brutal btn-mini volver-galeria" href="../despues-del-evento.html">Volver a la galería</a>
             </summary>
             <dl class="evento-ficha">
               <dt>Tipo</dt>
@@ -194,7 +195,7 @@
               <span class="etiqueta-destino" data-categoria="destino" data-valor="desmontada">Desmontada</span>
               <span class="etiqueta-registro" data-categoria="registro" data-valor="fotos">Fotografías</span>
               <span class="etiqueta-registro" data-categoria="registro" data-valor="prensa">Notas de prensa</span>
-              <a class="btn btn-brutal btn-mini volver-galeria" href="../despues-del-evento.html" hidden>Volver a la galería</a>
+              <a class="btn btn-brutal btn-mini volver-galeria" href="../despues-del-evento.html">Volver a la galería</a>
             </summary>
             <dl class="evento-ficha">
               <dt>Tipo</dt>
@@ -221,7 +222,7 @@
               <span class="etiqueta-destino" data-categoria="destino" data-valor="reconstruida">Reconstruida</span>
               <span class="etiqueta-registro" data-categoria="registro" data-valor="fotos">Fotografías</span>
               <span class="etiqueta-registro" data-categoria="registro" data-valor="prensa">Notas de prensa</span>
-              <a class="btn btn-brutal btn-mini volver-galeria" href="../despues-del-evento.html" hidden>Volver a la galería</a>
+              <a class="btn btn-brutal btn-mini volver-galeria" href="../despues-del-evento.html">Volver a la galería</a>
             </summary>
             <dl class="evento-ficha">
               <dt>Tipo</dt>
@@ -248,7 +249,7 @@
               <span class="etiqueta-destino" data-categoria="destino" data-valor="consumida">Consumida o repartida</span>
               <span class="etiqueta-registro" data-categoria="registro" data-valor="fotos">Fotografías</span>
               <span class="etiqueta-registro" data-categoria="registro" data-valor="documentos">Documentos</span>
-              <a class="btn btn-brutal btn-mini volver-galeria" href="../despues-del-evento.html" hidden>Volver a la galería</a>
+              <a class="btn btn-brutal btn-mini volver-galeria" href="../despues-del-evento.html">Volver a la galería</a>
             </summary>
             <dl class="evento-ficha">
               <dt>Tipo</dt>
@@ -275,7 +276,7 @@
               <span class="etiqueta-destino" data-categoria="destino" data-valor="destruida">Destruida</span>
               <span class="etiqueta-registro" data-categoria="registro" data-valor="fotos">Fotografías</span>
               <span class="etiqueta-registro" data-categoria="registro" data-valor="documentos">Documentos</span>
-              <a class="btn btn-brutal btn-mini volver-galeria" href="../despues-del-evento.html" hidden>Volver a la galería</a>
+              <a class="btn btn-brutal btn-mini volver-galeria" href="../despues-del-evento.html">Volver a la galería</a>
             </summary>
             <dl class="evento-ficha">
               <dt>Tipo</dt>
@@ -301,7 +302,7 @@
               <span class="etiqueta-destino" data-categoria="destino" data-valor="se-conserva">Se Conserva</span>
               <span class="etiqueta-registro" data-categoria="registro" data-valor="obra">Obra</span>
               <span class="etiqueta-registro" data-categoria="registro" data-valor="fotos">Fotografías</span>
-              <a class="btn btn-brutal btn-mini volver-galeria" href="../despues-del-evento.html" hidden>Volver a la galería</a>
+              <a class="btn btn-brutal btn-mini volver-galeria" href="../despues-del-evento.html">Volver a la galería</a>
             </summary>
             <dl class="evento-ficha">
               <dt>Tipo</dt>
@@ -313,7 +314,7 @@
               <dt>Registro</dt>
               <dd>Escultura física, fotografías</dd>
               <dt>Fuente</dt>
-              <dd>https://www.bellasartes.gob.ar/coleccion/obra/9822/</dd>
+              <dd>Museo Nacional de Bellas Artes, ficha de la obra 9822</dd>
             </dl>
           </details>
         </li>
@@ -328,7 +329,7 @@
               <span class="etiqueta-destino" data-categoria="destino" data-valor="consumida">Consumida o repartida</span>
               <span class="etiqueta-registro" data-categoria="registro" data-valor="fotos">Fotografías</span>
               <span class="etiqueta-registro" data-categoria="registro" data-valor="documentos">Documentos</span>
-              <a class="btn btn-brutal btn-mini volver-galeria" href="../despues-del-evento.html" hidden>Volver a la galería</a>
+              <a class="btn btn-brutal btn-mini volver-galeria" href="../despues-del-evento.html">Volver a la galería</a>
             </summary>
             <dl class="evento-ficha">
               <dt>Tipo</dt>
@@ -355,7 +356,7 @@
               <span class="etiqueta-destino" data-categoria="destino" data-valor="consumida">Consumida o repartida</span>
               <span class="etiqueta-registro" data-categoria="registro" data-valor="fotos">Fotografías</span>
               <span class="etiqueta-registro" data-categoria="registro" data-valor="prensa">Notas de prensa</span>
-              <a class="btn btn-brutal btn-mini volver-galeria" href="../despues-del-evento.html" hidden>Volver a la galería</a>
+              <a class="btn btn-brutal btn-mini volver-galeria" href="../despues-del-evento.html">Volver a la galería</a>
             </summary>
             <dl class="evento-ficha">
               <dt>Tipo</dt>
@@ -382,7 +383,7 @@
               <span class="etiqueta-registro" data-categoria="registro" data-valor="obra">Obra</span>
               <span class="etiqueta-registro" data-categoria="registro" data-valor="video">Video</span>
               <span class="etiqueta-registro" data-categoria="registro" data-valor="fotos">Fotografías</span>
-              <a class="btn btn-brutal btn-mini volver-galeria" href="../despues-del-evento.html" hidden>Volver a la galería</a>
+              <a class="btn btn-brutal btn-mini volver-galeria" href="../despues-del-evento.html">Volver a la galería</a>
             </summary>
             <dl class="evento-ficha">
               <dt>Tipo</dt>
@@ -394,14 +395,14 @@
               <dt>Registro</dt>
               <dd>Obra física, video documental y fotografías</dd>
               <dt>Fuente</dt>
-              <dd>https://www.bellasartes.gob.ar/exhibiciones/pandemia/</dd>
+              <dd>Museo Nacional de Bellas Artes, exhibición</dd>
             </dl>
           </details>
         </li>
 
       </ol>
 
-      <p id="sin-resultados" class="mt-4 fw-bold" hidden>No hay obras que cumplan todos los filtros elegidos.</p>
+      <p id="sin-resultados" class="mt-4 fw-bold">No hay obras que cumplan todos los filtros elegidos.</p>
     </section>
 
     <!-- Fuentes -->

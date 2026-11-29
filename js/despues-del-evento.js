@@ -1,18 +1,57 @@
-// ---------- Datos y elementos ----------
-const items = [...document.querySelectorAll('.galeria-item')];
+// ---------- Elementos del DOM y constantes ----------
+const items = [];
+document.querySelectorAll('.galeria-item').forEach(elemento => {
+  items.push(elemento);
+});
 const botonesFiltro = document.querySelectorAll('.filtro-galeria');
-const contador = document.getElementById('contador');
-const vacia = document.getElementById('galeria-vacia');
+const botonVerRecorrido = document.querySelector('#ver-recorrido');
+const botonAnterior = document.querySelector('#pagina-anterior');
+const botonSiguiente = document.querySelector('#pagina-siguiente');
+const infoPagina = document.querySelector('#pagina-info');
+const contador = document.querySelector('#contador');
+const vacia = document.querySelector('#galeria-vacia');
 const grilla = document.querySelector('.galeria-grid');
+
+const POR_PAGINA = 10;
+const CLAVE_RECORRIDO = 'minujin-recorrido';
+const CLAVE_ESTADO = 'minujin-galeria-estado';
+
+// ---------- Estado actual de la vista ----------
 const estado = { seccion: 'todas', categoria: 'todas', soloGuardados: false };
+let pagina = 1;
+let visor = null;
 
-// ---------- Mi recorrido (localStorage con try/catch) ----------
-const CLAVE = 'minujin-recorrido';
+// ---------- Utilidades ----------
+// Devuelve true si el valor está en la lista. Corta la búsqueda al encontrarlo.
+function contiene(lista, valor) {
+  for (let i = 0; i < lista.length; i++) {
+    if (lista[i] === valor) {
+      return true;
+    }
+  }
+  return false;
+}
 
+// Mezcla la lista en el lugar (algoritmo Fisher-Yates)
+function mezclar(lista) {
+  for (let i = lista.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const temporal = lista[i];
+    lista[i] = lista[j];
+    lista[j] = temporal;
+  }
+  return lista;
+}
+
+// ---------- Guardados (localStorage) ----------
+// Los registros marcados con "Guardar" se conservan entre visitas en este navegador.
 function leerRecorrido() {
   try {
-    const datos = JSON.parse(localStorage.getItem(CLAVE));
-    return Array.isArray(datos) ? datos : [];
+    const datos = JSON.parse(localStorage.getItem(CLAVE_RECORRIDO));
+    if (datos === null) {
+      return [];
+    }
+    return datos;
   } catch (e) {
     return [];
   }
@@ -20,22 +59,60 @@ function leerRecorrido() {
 
 function guardarRecorrido(ids) {
   try {
-    localStorage.setItem(CLAVE, JSON.stringify(ids));
+    localStorage.setItem(CLAVE_RECORRIDO, JSON.stringify(ids));
   } catch (e) {
     // Si el navegador bloquea el almacenamiento, el recorrido dura solo esta visita
   }
 }
 
-// ---------- Estado de la galería (para volver desde la cronología) ----------
-const CLAVE_ESTADO = 'minujin-galeria-estado';
+function alternarRegistro(id) {
+  const ids = leerRecorrido();
 
+  // Copia todos los ids menos el que se quiere quitar
+  const nuevos = [];
+  for (let i = 0; i < ids.length; i++) {
+    if (ids[i] !== id) {
+      nuevos.push(ids[i]);
+    }
+  }
+  // Si no estaba guardado, lo agrega
+  if (!contiene(ids, id)) {
+    nuevos.push(id);
+  }
+
+  guardarRecorrido(nuevos);
+  pintarRecorrido();
+  aplicarFiltros();
+}
+
+function pintarRecorrido() {
+  const ids = leerRecorrido();
+  document.querySelectorAll('.btn-guardar').forEach(boton => {
+    const guardado = contiene(ids, boton.dataset.id);
+    boton.innerText = guardado ? 'Quitar' : 'Guardar';
+    boton.setAttribute('aria-pressed', guardado);
+  });
+}
+
+// ---------- Estado de la galería (sessionStorage) ----------
+// Permite volver desde la cronología con los mismos filtros, página, orden y scroll.
 function guardarEstadoGaleria() {
   try {
-    const orden = items.map(item => item.dataset.id);
+    const orden = [];
+    items.forEach(item => {
+      orden.push(item.dataset.id);
+    });
+
+    const estadoCopia = {
+      seccion: estado.seccion,
+      categoria: estado.categoria,
+      soloGuardados: estado.soloGuardados
+    };
+
     sessionStorage.setItem(CLAVE_ESTADO, JSON.stringify({
-      estado: { ...estado },
-      pagina,
-      orden,
+      estado: estadoCopia,
+      pagina: pagina,
+      orden: orden,
       scrollY: window.scrollY
     }));
   } catch (e) {
@@ -48,28 +125,35 @@ function restaurarEstadoGaleria() {
     const datos = JSON.parse(sessionStorage.getItem(CLAVE_ESTADO));
     if (!datos) return false;
 
-    Object.assign(estado, datos.estado);
+    estado.seccion = datos.estado.seccion;
+    estado.categoria = datos.estado.categoria;
+    estado.soloGuardados = datos.estado.soloGuardados;
     pagina = datos.pagina;
 
-    // Reordenar las tarjetas según el orden guardado
+    // Reordena las tarjetas según el orden guardado
     datos.orden.forEach(id => {
-      const item = items.find(i => i.dataset.id === id);
-      if (item) grilla.appendChild(item);
+      for (let i = 0; i < items.length; i++) {
+        if (items[i].dataset.id === id) {
+          grilla.append(items[i]);
+        }
+      }
     });
 
-    // Reflejar los botones de filtro activos
-    botonesFiltro.forEach(b => {
-      const activo = estado[b.dataset.grupo] === b.dataset.valor;
-      b.classList.toggle('active', activo);
-      b.setAttribute('aria-pressed', activo);
+    // Refleja los botones activos
+    botonesFiltro.forEach(boton => {
+      const activo = estado[boton.dataset.grupo] === boton.dataset.valor;
+      boton.classList.toggle('active', activo);
+      boton.setAttribute('aria-pressed', activo);
     });
     botonVerRecorrido.classList.toggle('active', estado.soloGuardados);
     botonVerRecorrido.setAttribute('aria-pressed', estado.soloGuardados);
-    botonVerRecorrido.textContent = estado.soloGuardados ? 'Ver toda la galería' : 'Ver solo mi recorrido';
+    botonVerRecorrido.innerText = estado.soloGuardados ? 'Ver toda la galería' : 'Ver solo mi recorrido';
 
-    // Volver a la posición de scroll guardada, después de que la página se dibuje
-    if (typeof datos.scrollY === 'number') {
-      requestAnimationFrame(() => window.scrollTo({ top: datos.scrollY, behavior: 'auto' }));
+    // Vuelve a la posición de scroll guardada, después de que la grilla se reordene
+    if (datos.scrollY !== undefined) {
+      setTimeout(() => {
+        window.scrollTo({ top: datos.scrollY, behavior: 'auto' });
+      }, 100);
     }
     return true;
   } catch (e) {
@@ -77,67 +161,61 @@ function restaurarEstadoGaleria() {
   }
 }
 
-function alternarRegistro(id) {
-  const ids = leerRecorrido();
-  const nuevos = ids.includes(id) ? ids.filter(x => x !== id) : [...ids, id];
-  guardarRecorrido(nuevos);
-  pintarRecorrido();
-  aplicarFiltros();
-}
-
-function pintarRecorrido() {
-  const ids = leerRecorrido();
-  document.querySelectorAll('.btn-guardar').forEach(boton => {
-    const guardado = ids.includes(boton.dataset.id);
-    boton.textContent = guardado ? 'Quitar' : 'Guardar';
-    boton.setAttribute('aria-pressed', guardado);
-  });
-}
-
-// ---------- Paginación de a 10 ----------
-const POR_PAGINA = 10;
-let pagina = 1;
-const botonAnterior = document.getElementById('pagina-anterior');
-const botonSiguiente = document.getElementById('pagina-siguiente');
-const infoPagina = document.getElementById('pagina-info');
-const paginacion = document.querySelector('.galeria-paginacion') || document.querySelector('.galeria-wrap');
-
-// ---------- Filtros + modo "solo guardados" + paginación ----------
-function aplicarFiltros() {
+// ---------- Filtros y paginación ----------
+// 1. Tarjetas que cumplen todos los filtros activos
+function filtrarTarjetas() {
   const guardados = leerRecorrido();
+  const filtradas = [];
 
-  // 1. Qué tarjetas cumplen los filtros
-  const filtradas = items.filter(item => {
+  for (let i = 0; i < items.length; i++) {
+    const item = items[i];
     const cumpleSeccion = estado.seccion === 'todas' || item.dataset.seccion === estado.seccion;
     const cumpleCategoria = estado.categoria === 'todas' || item.dataset.categoria === estado.categoria;
-    const cumpleGuardado = !estado.soloGuardados || guardados.includes(item.dataset.id);
-    return cumpleSeccion && cumpleCategoria && cumpleGuardado;
-  });
+    const cumpleGuardado = !estado.soloGuardados || contiene(guardados, item.dataset.id);
 
-  // 2. Solo se muestran las de la página actual
-  const totalPaginas = Math.max(1, Math.ceil(filtradas.length / POR_PAGINA));
-  if (pagina > totalPaginas) pagina = totalPaginas;
+    if (cumpleSeccion && cumpleCategoria && cumpleGuardado) {
+      filtradas.push(item);
+    }
+  }
+  return filtradas;
+}
 
+// 2. Muestra solo las tarjetas de la página actual
+function mostrarPagina(filtradas) {
   const inicio = (pagina - 1) * POR_PAGINA;
   const visibles = filtradas.slice(inicio, inicio + POR_PAGINA);
 
-  items.forEach(item => { item.hidden = !visibles.includes(item); });
+  for (let i = 0; i < items.length; i++) {
+    items[i].style.display = contiene(visibles, items[i]) ? '' : 'none';
+  }
+}
 
-  // 3. Contador, mensaje de vacío y estado de las flechas
-  contador.textContent = estado.soloGuardados
+// 3. Actualiza contador, mensajes y flechas
+function actualizarTextos(filtradas, totalPaginas) {
+  contador.innerText = estado.soloGuardados
     ? `Mostrando ${filtradas.length} registros guardados`
     : `Mostrando ${filtradas.length} de ${items.length} registros`;
-  vacia.textContent = estado.soloGuardados
+  vacia.innerText = estado.soloGuardados
     ? 'Todavía no guardaste registros. Usá el botón "Guardar" de cada imagen.'
     : 'No hay registros para esta combinación de filtros.';
-  vacia.hidden = filtradas.length > 0;
-  infoPagina.textContent = `Página ${pagina} de ${totalPaginas}`;
+  vacia.style.display = filtradas.length > 0 ? 'none' : '';
+  infoPagina.innerText = `Página ${pagina} de ${totalPaginas}`;
   botonAnterior.disabled = pagina <= 1;
   botonSiguiente.disabled = pagina >= totalPaginas;
+}
+
+function aplicarFiltros() {
+  const filtradas = filtrarTarjetas();
+  const totalPaginas = Math.max(1, Math.ceil(filtradas.length / POR_PAGINA));
+  if (pagina > totalPaginas) pagina = totalPaginas;
+
+  mostrarPagina(filtradas);
+  actualizarTextos(filtradas, totalPaginas);
   guardarEstadoGaleria();
   iniciarVisor();
 }
 
+// ---------- Listeners de paginación, filtros y guardados ----------
 botonAnterior.addEventListener('click', () => {
   pagina--;
   aplicarFiltros();
@@ -148,14 +226,16 @@ botonSiguiente.addEventListener('click', () => {
   aplicarFiltros();
 });
 
-// ---------- Botones de filtro (sección y categoría) ----------
 botonesFiltro.forEach(boton => {
   boton.addEventListener('click', () => {
-    const grupo = boton.dataset.grupo;
-    estado[grupo] = boton.dataset.valor;
+    if (boton.dataset.grupo === 'seccion') {
+      estado.seccion = boton.dataset.valor;
+    } else {
+      estado.categoria = boton.dataset.valor;
+    }
     pagina = 1;
 
-    document.querySelectorAll(`.filtro-galeria[data-grupo="${grupo}"]`).forEach(b => {
+    document.querySelectorAll(`.filtro-galeria[data-grupo="${boton.dataset.grupo}"]`).forEach(b => {
       const activo = b === boton;
       b.classList.toggle('active', activo);
       b.setAttribute('aria-pressed', activo);
@@ -165,48 +245,38 @@ botonesFiltro.forEach(boton => {
   });
 });
 
-// ---------- Botón "Ver solo mi recorrido" ----------
-const botonVerRecorrido = document.getElementById('ver-recorrido');
-
 botonVerRecorrido.addEventListener('click', () => {
   estado.soloGuardados = !estado.soloGuardados;
   botonVerRecorrido.classList.toggle('active', estado.soloGuardados);
   botonVerRecorrido.setAttribute('aria-pressed', estado.soloGuardados);
-  botonVerRecorrido.textContent = estado.soloGuardados ? 'Ver toda la galería' : 'Ver solo mi recorrido';
+  botonVerRecorrido.innerText = estado.soloGuardados ? 'Ver toda la galería' : 'Ver solo mi recorrido';
   pagina = 1;
   aplicarFiltros();
 });
 
-// ---------- Botones "Guardar" de cada tarjeta ----------
 document.querySelectorAll('.btn-guardar').forEach(boton => {
   boton.addEventListener('click', () => alternarRegistro(boton.dataset.id));
 });
 
-// ---------- Orden aleatorio (Fisher-Yates) ----------
-function mezclar(lista) {
-  for (let i = lista.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [lista[i], lista[j]] = [lista[j], lista[i]];
-  }
-  return lista;
-}
+// Guarda la posición justo antes de salir hacia la cronología
+document.querySelectorAll('.galeria-acciones a').forEach(enlace => {
+  enlace.addEventListener('click', guardarEstadoGaleria);
+});
 
-// ---------- VenoBox: solo recorre las tarjetas visibles ----------
-let visor = null;
-
+// ---------- VenoBox: recorre solo las tarjetas visibles ----------
+// Se reinicia en cada cambio de vista porque el visor depende de qué tarjetas quedan visibles.
 function iniciarVisor() {
-  if (typeof VenoBox === 'undefined') return;
+  if (window.VenoBox === undefined) return;
 
-  // Destruye la instancia anterior para que no conserve las tarjetas viejas
-  if (visor && typeof visor.destroy === 'function') visor.destroy();
+  if (visor && visor.destroy) visor.destroy();
 
-  // Cada tarjeta visible va a un grupo nuevo, para que el visor la recorra
-  items.forEach(item => {
-    item.querySelector('.venobox').dataset.gall = item.hidden ? 'oculto' : 'registros';
-  });
+  for (let i = 0; i < items.length; i++) {
+    const enlace = items[i].querySelector('.venobox');
+    enlace.dataset.gall = items[i].style.display === 'none' ? 'oculto' : 'registros';
+  }
 
   visor = new VenoBox({
-    selector: '.galeria-item:not([hidden]) .venobox',
+    selector: '.galeria-item .venobox[data-gall="registros"]',
     numeration: true,
     infinigall: true
   });
@@ -214,11 +284,11 @@ function iniciarVisor() {
 
 // ---------- Inicio ----------
 const restaurado = restaurarEstadoGaleria();
-if (!restaurado) mezclar(items).forEach(item => grilla.appendChild(item));
+if (!restaurado) {
+  mezclar(items);
+  for (let i = 0; i < items.length; i++) {
+    grilla.append(items[i]);
+  }
+}
 aplicarFiltros();
 pintarRecorrido();
-
-// Guarda la posición justo antes de salir hacia la cronología
-document.querySelectorAll('.galeria-acciones a').forEach(enlace => {
-  enlace.addEventListener('click', guardarEstadoGaleria);
-});

@@ -10,16 +10,15 @@ let anterior = -1;
 
 boton.addEventListener("click", function () {
     let indice = Math.floor(Math.random() * obras.length);
+
     while (indice === anterior) {
         indice = Math.floor(Math.random() * obras.length);
     }
+
     anterior = indice;
     const obra = obras[indice];
-    const titulo = document.createElement("h3");
-    titulo.textContent = obra.nombre;
-    const enlace = document.createElement("a");
-    enlace.textContent = "Ver esta obra ";
-    enlace.href = obra.url;
-    resultado.replaceChildren(titulo, enlace);
-    boton.textContent = "Descubrir otra obra ";
+
+    resultado.innerHTML = "<h3>" + obra.nombre + "</h3><a href='" + obra.url + "'>Ver esta obra</a>";
+
+    boton.innerText = "Descubrir otra obra";
 });
